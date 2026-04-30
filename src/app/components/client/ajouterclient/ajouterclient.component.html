@@ -1,0 +1,67 @@
+
+<form (submit)="onSubmit()">
+  <div class="form-row">
+    <div class="form-group col-md-6">
+      <label for="firstName">{{ 'firstName' | translate }}
+            <span style="color: red;">*</span>
+
+      </label>
+      <input type="text" class="form-control" id="firstname" name="name" [(ngModel)]="newClient.name" required>
+    </div>
+    <div class="form-group col-md-6">
+      <label for="lastName">{{ 'lastName' | translate }}
+            <span style="color: red;">*</span>
+
+      </label>
+      <input type="text" class="form-control" id="lastname" name="lastname" [(ngModel)]="newClient.lastname" required>
+    </div>
+  </div>
+
+  <div class="form-row">
+    <div class="form-group col-md-6">
+      <label for="RaisonSociale">{{ 'RaisonSociale' | translate }}
+            <span style="color: #ff0000;">*</span>
+
+      </label>
+      <input type="text" class="form-control" id="raisonSociale" name="raisonSociale" [(ngModel)]="newClient.priority" required>
+    </div>
+    <!-- <div class="form-group col-md-6">
+      <label for="gender">{{ 'Gender' | translate }}</label>
+      <select id="gender" name="gender" class="form-control" [(ngModel)]="newClient.gender">
+        <option [value]="'male'">{{ 'Male' | translate }}</option>
+        <option [value]="'Female'">{{ 'Female' | translate }}</option>
+      </select>
+    </div> -->
+    <div class="form-group col-md-6">
+      <label for="text">{{ 'MatriculeFiscale' | translate }}
+                    <span style="color: #ff0000;">*</span>
+
+      </label>
+      <input type="text" class="form-control" id="phone" name="phone" [(ngModel)]="newClient.gender" required>
+    </div>
+    
+  </div>
+
+  <div class="form-group">
+    <label for="phone">{{ 'Phone' | translate }}</label>
+    <input type="text" class="form-control" id="phone" name="phone" [(ngModel)]="newClient.phone">
+  </div>
+  <div class="form-group">
+    <label for="email">{{ 'Email' | translate }}</label>
+    <input type="email" class="form-control" id="email" name="email" [(ngModel)]="newClient.email">
+  </div>
+  <div class="form-group">
+    <label for="address">{{ 'Address' | translate }}</label>
+    <input type="text" class="form-control" id="addresse" name="addresse" [(ngModel)]="newClient.adresse">
+  </div>
+  <!-- <div class="form-group">
+    <label for="credit">{{ 'Credit' | translate }}
+
+    </label>
+    <input type="number" class="form-control" id="credit" name="credit" [(ngModel)]="newClient.credit" required>
+  </div> -->
+
+  <button type="submit"   class="btn btn-primary"    >{{ 'AddCustomer' | translate }}</button>
+
+    
+</form>

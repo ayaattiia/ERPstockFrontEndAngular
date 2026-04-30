@@ -1,0 +1,36 @@
+.container {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+h2 {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.form-group {
+  margin-bottom: 15px;
+}
+
+input.form-control, select.form-control {
+  width: 100%;
+}
+
+button {
+  display: block;
+  width: 100%;
+  margin-top: 20px;
+}
+
+.text-danger {
+  font-size: 0.9rem;
+}
+
+label {
+  font-weight: bold;
+}
+
+input[type="checkbox"] {
+  margin-right: 10px;
+}

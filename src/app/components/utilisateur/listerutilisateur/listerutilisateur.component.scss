@@ -1,0 +1,62 @@
+/* Centrer et colorer la pagination */
+.pagination {
+  justify-content: center;
+}
+
+/* Container général */
+.container {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+/* Titre et éléments clés en dégradé MskStoreERP */
+h2, th {
+  background: linear-gradient(90deg, #6a5acd, #7b68ee, #9370db);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-weight: bold;
+}
+
+/* Style des labels */
+label {
+  font-weight: bold;
+  color: #7b68ee; /* Violet clair */
+}
+
+/* Style inputs & select */
+input.form-control,
+select.form-control {
+  width: 100%;
+  background-color: #1e1e2f;
+  color: #e0e0ff;
+  border: 1px solid #6a5acd;
+}
+
+/* Boutons dans l'identité visuelle MskStoreERP */
+button {
+  display: block;
+  width: 100%;
+  margin-top: 20px;
+  background: linear-gradient(90deg, #6a5acd, #7b68ee);
+  color: white;
+  border: none;
+  border-radius: 5px;
+  padding: 8px;
+}
+
+button:hover {
+  background: linear-gradient(90deg, #7b68ee, #6a5acd);
+}
+
+/* Lignes de tableau */
+.table tbody tr:hover {
+  background-color: rgba(123, 104, 238, 0.1);
+}
+
+/* Erreurs et messages */
+.text-danger {
+  font-size: 0.9rem;
+  color: #ff6f61;
+}

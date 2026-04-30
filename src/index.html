@@ -1,0 +1,188 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Waycon</title>
+    <base href="/" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Waycon"
+    />
+    <meta
+      name="keywords"
+      content="Waycon"
+    />
+    <meta name="author" content="Waycon" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+
+    <!--<link rel="icon" type="image/x-icon" href="favicon.ico" />-->
+             <link rel="icon" type="image/x-icon" href="assets/images/logo/favicon.ico" />
+      
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500;1,600"
+      rel="stylesheet"
+    />
+
+    <!-- Waycon loading Screen CSS -->
+    <style type="text/css">
+      #loading-bg {
+        width: 100%;
+        height: 100%;
+        background: #ffffff;
+        display: block;
+        position: absolute;
+        z-index: 99999;
+        pointer-events: none;
+      }
+
+      /* Dark theme loading background - multiple selectors for better compatibility */
+      body.dark-layout #loading-bg,
+      html.dark-layout #loading-bg,
+      .dark-layout #loading-bg {
+        background: #101A3B;
+      }
+
+      /* Login page background - applied when body has login class */
+      body.login-page {
+        background: url('assets/images/pages/bg-footer.jpg') center center no-repeat !important;
+        background-size: cover !important;
+        background-attachment: fixed !important;
+      }
+    </style>
+
+    <!-- Theme detection script for loading screen -->
+    <script type="text/javascript">
+      (function() {
+        // Check localStorage for theme preference
+        try {
+          const config = localStorage.getItem('config');
+          if (config && document.body && document.documentElement) {
+            const parsedConfig = JSON.parse(config);
+            if (parsedConfig.layout && parsedConfig.layout.skin === 'dark') {
+              document.body.classList.add('dark-layout');
+              document.documentElement.classList.add('dark-layout');
+            }
+          }
+        } catch (e) {
+          // If localStorage is not available or config is invalid, use default
+        }
+        
+        // Also check if dark theme is already applied
+        if (document.body && document.documentElement && 
+            (document.body.classList.contains('dark-layout') || 
+             document.documentElement.classList.contains('dark-layout'))) {
+          // Theme is already set, no need to do anything
+        }
+      })();
+    </script>
+    
+    <style type="text/css">
+      .loading-logo {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+      }
+
+      .loading {
+        position: absolute;
+        left: 50%;
+        top: 60%;
+        transform: translateX(-50%);
+        width: 55px;
+        height: 55px;
+        border-radius: 50%;
+        -webkit-box-sizing: border-box;
+        box-sizing: border-box;
+        border: 3px solid transparent;
+      }
+
+      .loading .effect-1,
+      .loading .effect-2 {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        border: 3px solid transparent;
+        border-left: 3px solid #006fba;
+        border-radius: 50%;
+        -webkit-box-sizing: border-box;
+        box-sizing: border-box;
+      }
+
+      .loading .effect-1 {
+        animation: rotate 1s ease infinite;
+      }
+
+      .loading .effect-2 {
+        animation: rotateOpacity 1s ease infinite 0.1s;
+      }
+
+      .loading .effect-3 {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        border: 3px solid transparent;
+        border-left: 3px solid #006fba;
+        -webkit-animation: rotateOpacity 1s ease infinite 0.2s;
+        animation: rotateOpacity 1s ease infinite 0.2s;
+        border-radius: 50%;
+        -webkit-box-sizing: border-box;
+        box-sizing: border-box;
+      }
+
+      .loading .effects {
+        transition: all 0.3s ease;
+      }
+
+      @keyframes rotate {
+        0% {
+          -webkit-transform: rotate(0deg);
+          transform: rotate(0deg);
+        }
+
+        100% {
+          -webkit-transform: rotate(1turn);
+          transform: rotate(1turn);
+        }
+      }
+
+      @keyframes rotateOpacity {
+        0% {
+          -webkit-transform: rotate(0deg);
+          transform: rotate(0deg);
+          opacity: 0.1;
+        }
+
+        100% {
+          -webkit-transform: rotate(1turn);
+          transform: rotate(1turn);
+          opacity: 1;
+        }
+      }
+    </style>
+    <!-- / Waycon loading Screen CSS -->
+  </head>
+
+  <body>
+    <!-- Waycon loading Screen -->
+    <core-loading-screen id="loading-bg">
+      <div class="loading-logo">
+        <img src="assets/images/logo/way.png"width="250">
+      </div>
+      <div class="loading">
+        <div class="effect-1 effects"></div>
+        <div class="effect-2 effects"></div>
+        <div class="effect-3 effects"></div>
+      </div>
+    </core-loading-screen>
+    <!-- / Waycon loading Screen -->
+
+    <!-- Waycon root component -->
+    <app-root> </app-root>
+    <!-- / Waycon root component -->
+  </body>
+</html>

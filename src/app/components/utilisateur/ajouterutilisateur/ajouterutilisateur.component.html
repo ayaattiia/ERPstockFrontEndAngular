@@ -1,0 +1,131 @@
+<div class="container-fluid"> 
+  <div class="row justify-content-center mt-4">
+    <div class="col-12 col-md-10 col-lg-8">
+      <form (ngSubmit)="onSubmit()" #userForm="ngForm" novalidate>
+
+        <!-- Email & Mot de passe -->
+        <div class="form-row">
+          <div class="form-group col-md-6">
+            <label for="email">Email <span style="color: red;">*</span></label>
+            <input 
+              type="email" id="email" name="email" class="form-control"
+              [(ngModel)]="newUser.email" required email>
+          </div>
+
+          <div class="form-group col-md-6">
+            <label for="password">Mot de passe <span style="color: red;">*</span></label>
+            <input 
+              [type]="passwordTextType ? 'password' : 'text'" id="password" name="password"
+              class="form-control" [(ngModel)]="newUser.password" required
+              (input)="onPasswordInput()">
+            <small class="form-text text-muted">
+              <input type="checkbox" id="showPassword" (change)="passwordTextType = !passwordTextType">
+              <label for="showPassword">Afficher le mot de passe</label>
+            </small>
+            <div *ngIf="passwordStrength" class="password-strength">
+              <span [ngClass]="{
+                'weak': passwordStrength==='Weak',
+                'medium': passwordStrength==='Medium',
+                'strong': passwordStrength==='Strong'
+              }">
+                Force du mot de passe : {{ passwordStrength }}
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Rôle -->
+        <!-- <div class="form-group">
+          <label for="role">Rôle</label>
+          <select id="role" name="role" class="form-control" [(ngModel)]="newUser.role" required>
+            <option value="" disabled>Choisissez un rôle</option>
+            <option value="Admin">Administrateur</option>
+            <option value="Employee">Employé</option>
+          </select>
+        </div> -->
+
+        <!-- Nom & Prénom -->
+        <div class="form-row">
+          <div class="form-group col-md-6">
+            <label for="firstname">Prénom <span style="color: red;">*</span></label>
+            <input type="text" id="firstname" name="name" class="form-control"
+              [(ngModel)]="newUser.name" required>
+          </div>
+          <div class="form-group col-md-6">
+            <label for="lastname">Nom <span style="color: red;">*</span></label>
+            <input type="text" id="lastname" name="lastName" class="form-control"
+              [(ngModel)]="newUser.lastName" required>
+          </div>
+        </div>
+
+        <!-- Téléphone -->
+        <div class="form-group">
+          <label for="phone">Téléphone</label>
+          <input type="tel" id="phone" name="phone" class="form-control" [(ngModel)]="newUser.phone">
+        </div>
+
+        <!-- Photo 
+        <div class="form-group">
+          <label for="photo">Photo (URL)</label>
+          <input type="text" id="photo" name="photo" class="form-control" [(ngModel)]="newUser.photo">
+        </div-->
+
+        <!-- Infos Employé -->
+        <div *ngIf="newUser.role === 'Employee'">
+          <div class="form-group">
+            <label for="cin">CIN</label>
+            <input type="number" id="cin" name="cin" class="form-control" [(ngModel)]="newUser.cin">
+          </div>
+
+          <div class="form-group">
+            <label for="typecontrat">Type de contrat <span style="color: red;">*</span></label>
+            <select id="typecontrat" name="typecontrat" class="form-control" [(ngModel)]="newUser.typecontrat" required>
+              <option value="" disabled>Choisissez un type de contrat</option>
+              <option *ngFor="let contrat of contrats" [value]="contrat">{{ contrat }}</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="salaire">Salaire net</label>
+            <input type="number" id="salaire" name="salaire" class="form-control"
+              [(ngModel)]="newUser.salaire" (ngModelChange)="onSalaireChange()">
+          </div>
+
+          <div class="form-group">
+            <label for="salairebrut">Salaire brut</label>
+            <input type="number" id="salairebrut" name="salairebrut" class="form-control"
+              [value]="newUser.salairebrut" readonly>
+          </div>
+
+          <!-- Permissions -->
+          <div class="form-group">
+            <label>Permissions <span style="color: red;">*</span></label>
+            <div class="row">
+              <div class="col-md-4">
+                <div class="form-check">
+                  <input type="checkbox" id="permSale" name="permSale" [(ngModel)]="salePermission" class="form-check-input">
+                  <label for="permSale" class="form-check-label">Caissier</label>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="form-check">
+                  <input type="checkbox" id="permStock" name="permStock" [(ngModel)]="depositPermission" class="form-check-input">
+                  <label for="permStock" class="form-check-label">Gestionnaire de stock</label>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="form-check">
+                  <input type="checkbox" id="permProvider" name="permProvider" [(ngModel)]="providerPermission" class="form-check-input">
+                  <label for="permProvider" class="form-check-label">Commercial</label>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bouton -->
+        <button type="submit" class="btn btn-primary" [disabled]="userForm.invalid">Ajouter</button>
+      </form>
+    </div>
+  </div>
+</div>

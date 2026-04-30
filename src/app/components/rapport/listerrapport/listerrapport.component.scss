@@ -1,0 +1,119 @@
+.rapport-container {
+  padding: 20px;
+  background: linear-gradient(135deg, #1b1b2f, #162447);
+  color: white;
+  min-height: 100vh;
+  font-family: 'Segoe UI', sans-serif;
+
+  .filter-card {
+    padding: 15px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+
+    label { font-weight: bold; display: block; margin-bottom: 8px; }
+
+    .filter-inputs {
+      display: flex; gap: 10px; flex-wrap: wrap;
+
+      input[type="date"] {
+        background: #222; color: white; border: none;
+        padding: 8px; border-radius: 6px;
+      }
+
+      .btn-generate {
+        background: #6c63ff; border: none; padding: 8px 15px;
+        border-radius: 6px; color: white; cursor: pointer; font-weight: bold;
+        transition: 0.3s;
+        &:hover { background: #574fd6; }
+      }
+    }
+  }
+
+  .stats-row {
+    display: flex; gap: 20px; flex-wrap: wrap; margin-bottom: 20px;
+
+    .stat-card {
+      flex: 1; background: rgba(30,30,45,0.9); padding: 15px;
+      border-radius: 12px; text-align: center; box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+      transition: transform 0.3s;
+      &:hover { transform: translateY(-5px); }
+
+      .icon { font-size: 24px; margin-bottom: 5px; }
+      .stat-title { opacity: 0.8; font-size: 14px; }
+      .stat-value { font-size: 20px; font-weight: bold; margin-top: 5px; }
+      .total-sell { color: #4da6ff; }
+      .total-profit { color: #4dff88; }
+    }
+  }
+
+  .tables-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 20px; margin-top: 20px;
+  }
+
+  .table-card {
+    background: rgba(30,30,45,0.9); padding: 15px; border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3); transition: transform 0.2s;
+    &:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(0,0,0,0.4); }
+
+    h3 { font-size: 16px; margin-bottom: 10px; }
+
+    table {
+      width: 100%; border-collapse: collapse;
+
+      thead { background: #2a2a3c; }
+      th, td { padding: 8px; text-align: left; font-size: 14px; }
+      tbody tr:hover { background: #2a2a3c; }
+    }
+  }
+
+  /* IA Section */
+  .ai-card {
+    .ai-header { display: flex; align-items: center; gap: 8px; margin-bottom: 10px;
+      .ai-icon { font-size: 20px; }
+    }
+
+    .ai-empty { opacity: 0.7; font-size: 14px; padding: 6px 0; }
+
+    .ia-loading-bar { display: flex; align-items: center; gap: 10px; font-size: 14px;
+      .loader { width: 16px; height: 16px; border: 3px solid #fff; border-top: 3px solid #6c63ff; border-radius: 50%; animation: spin 1s linear infinite; }
+    }
+
+    @keyframes spin { 100% { transform: rotate(360deg); } }
+
+    .ai-list { display: flex; flex-direction: column; gap: 12px; }
+
+    .ai-item {
+      border: 1px solid rgba(255,255,255,0.06); border-radius: 10px;
+      padding: 12px; display: grid; grid-template-columns: 1fr auto; gap: 10px;
+      transition: transform 0.2s; &:hover { transform: translateY(-3px); box-shadow: 0 4px 15px rgba(0,0,0,0.3); }
+
+      .ai-main { display: flex; gap: 10px; align-items: flex-start;
+
+        .ai-type { flex: 0 0 auto; font-size: 12px; padding: 4px 8px; border-radius: 999px;
+          &.type-stock { background: linear-gradient(45deg,#1e5e8c,#4da6ff); }
+          &.type-remise { background: linear-gradient(45deg,#8c1e3b,#ff4d6d); }
+          &.type-none { background: linear-gradient(45deg,#555,#888); }
+        }
+
+        .ai-text { .ai-title { font-weight: 600; margin-bottom: 2px; }
+          .ai-reason { font-size: 12px; opacity: 0.8; }
+          .ai-details { margin-top: 6px; display: flex; gap: 12px; flex-wrap: wrap; font-size: 12px; opacity: 0.9; }
+        }
+      }
+
+      .ai-actions { display: flex; gap: 8px; align-items: center;
+        button { border: none; border-radius: 8px; padding: 6px 10px; font-size: 12px; cursor: pointer; transition: 0.25s; }
+        .btn-accept { background: #1f7a39; color: #fff; &:hover { background: #1a6a31; } }
+        .btn-edit { background: #6c63ff; color: #fff; &:hover { background: #574fd6; } }
+        .btn-cancel { background: #3a3a55; color: #fff; &:hover { background: #2f2f45; } }
+      }
+    }
+  }
+
+  @media (max-width: 768px) {
+    .stats-row { flex-direction: column; }
+    .tables-grid { grid-template-columns: 1fr; }
+  }
+}

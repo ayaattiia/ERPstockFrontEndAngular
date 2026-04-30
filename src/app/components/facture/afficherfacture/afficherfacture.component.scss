@@ -1,0 +1,105 @@
+/* afficherfacture.component.scss */
+.invoice-container {
+  max-width: 800px;
+  margin: 20px auto;
+  padding: 20px;
+  border: 1px solid #ddd;
+  font-family: Arial, sans-serif;
+}
+
+.invoice-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 20px;
+  border-bottom: 1px solid #ddd;
+  padding-bottom: 10px;
+}
+
+.company-info h2 {
+  margin: 0 0 10px 0;
+//   color: #2c3e50;
+}
+
+.invoice-info h2 {
+  margin: 0 0 10px 0;
+  color: #e74c3c;
+}
+
+.client-info {
+  margin-bottom: 20px;
+}
+
+.products-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 20px;
+  
+  th, td {
+    border: 1px solid #ddd;
+    padding: 8px;
+    text-align: left;
+  }
+  
+  th {
+    background-color: #f8f9fa;
+    font-weight: bold;
+  }
+}
+
+.totals-table {
+  width: 50%;
+  margin-left: auto;
+  margin-bottom: 20px;
+  
+  td {
+    padding: 8px;
+    border-bottom: 1px solid #ddd;
+  }
+  
+  td:last-child {
+    text-align: right;
+    font-weight: bold;
+  }
+}
+
+.notes {
+  font-style: italic;
+  margin-bottom: 20px;
+  color: #7f8c8d;
+}
+
+.payment-terms {
+  margin-bottom: 20px;
+  
+  p {
+    margin: 5px 0;
+  }
+}
+
+.signature {
+  margin-top: 60px;
+  text-align: right;
+}
+
+.invoice-actions {
+  margin-top: 30px;
+  text-align: center;
+}
+
+.loading {
+  text-align: center;
+  padding: 50px;
+  font-size: 18px;
+  color: #7f8c8d;
+}
+
+@media print {
+  .invoice-actions {
+    display: none;
+  }
+  
+  .invoice-container {
+    border: none;
+    padding: 0;
+  }
+}

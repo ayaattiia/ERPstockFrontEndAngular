@@ -1,0 +1,234 @@
+<div class="card">
+  <div class="card-body">
+    <div class="row">
+      
+      <div class="col-sm-6 text-left">
+        <h2>{{ 'numero' | translate }} {{factureclient?.id}}</h2>
+        <p>{{ 'Date' | translate }}: {{factureclient?.datefacture | date: 'dd/MM/yyyy à HH:mm:ss'}}</p>
+        <p>{{ 'cachier' | translate }}: {{username}}</p>
+        <p>{{ 'Client' | translate }}: {{clientName}} </p>
+        <p>{{ 'Modedepaiement' | translate }}: {{factureclient?.modepayment}} </p>
+        
+        <div div class=" col-sm-12 row">
+          <div class="col-sm-6 text-left">  
+      <p>{{ 'Cettefactureestassujettieàuntimbrefiscalde' | translate }} {{factureclient?.timbrefiscal}}  </p>
+    </div>
+  </div>
+
+      </div>
+      <div class="col-sm-6 text-right">
+        <img src="assets/images/logo/waycon1.png" alt="Logo" height="50" width="auto" />
+      
+        <!-- <p>{{ 'Tél' | translate }}: 20 764 </p> -->
+<!-- 
+  <div class="col-sm-6 text-right">
+      <button class="btn btn-primary" (click)="printTicket()">
+       Imprimer la facture
+    </button>
+  </div> -->
+
+
+      </div>
+    </div>
+    <hr/>
+    <div class="row">
+      <div class="col-md-6">
+        <h4>{{ 'Détailsdelafacture' | translate }}:</h4>
+        <table>
+          <tr>
+            <td><strong>{{ 'Total' | translate }}:</strong></td>
+            <td>{{factureclient?.total }}</td>
+          </tr>
+         
+          <tr *ngIf="factureclient?.modepayment=='ticket' ||factureclient?.modepayment=='ticket&credit'">
+            <td><strong>{{ 'totalpaidwithticketresto' | translate }}:</strong></td>
+            <td>{{factureclient?.totalticketresto}}</td>
+          </tr>
+          <tr *ngIf="factureclient?.modepayment=='ticket'">
+            <td><strong>{{ 'totalpaidwithcash' | translate }}:</strong></td>
+            <td>{{factureclient?.total-factureclient?.totalticketresto}}</td>
+          </tr>
+          <tr *ngIf="factureclient?.modepayment=='ticket&credit'">
+            <td><strong>{{ 'totalcredit' | translate }}:</strong></td>
+            <td>{{factureclient?.total-factureclient?.totalticketresto}}</td>
+          </tr>
+          <tr *ngIf="factureclient?.modepayment=='check'">
+            <td><strong>{{ 'checkproprietaire' | translate }}:</strong></td>
+            <td>{{factureclient?.checkproprietaire}}</td>
+          </tr>
+          <tr *ngIf="factureclient?.modepayment=='check'">
+            <td><strong>{{ 'checkcompte' | translate }}:</strong></td>
+            <td>{{factureclient?.checkcompte}}</td>
+          </tr>
+
+       
+        </table>
+      </div>
+      <div class="col-md-6">
+
+
+
+<div *ngIf="factureclient?.modepayment=='ticket'||factureclient?.modepayment=='ticket&credit'" class="table-responsive">
+  <p><strong>{{ 'detailticketresto' | translate }}</strong></p>
+  <table class="table">
+    <thead>
+      <tr>
+        <th>{{ 'code' | translate }}</th>
+        <th>{{ 'type' | translate }}</th>
+        <th> {{ 'valeur' | translate }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let ligne of factureclient?.ticketrestos">
+        <td> {{ ligne.code}}</td>
+        <td>{{ getTypeticketrestoNom(ligne.typeticketrestoid) }}</td>
+        <td>{{ getTypeticketrestovaleur(ligne.typeticketrestoid) }}</td>
+       
+
+      </tr>
+     
+    </tbody>
+  </table>
+</div>
+    </div>
+    </div>
+    <hr />
+    <div class="row">
+      <div class="col-md-12">
+        <h4>{{ 'Lignesdeproduits' | translate }}:</h4>
+        <div class="table-responsive">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>{{ 'Produit' | translate }}</th>
+                <th>{{ 'Quantité' | translate }}</th>
+                <th> {{ 'Prixunitaire' | translate }}</th>
+                <th> {{ 'Total' | translate }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let ligne of factureclient?.factureligneProduits">
+                <td>{{ ligne.produit?.nom }}</td>
+                <td>{{ ligne.quantite }}</td>
+                <td>{{ ligne.prix }}</td>
+                <td>{{ (ligne.prix * ligne.quantite) }} </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <hr />
+  </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="card">
+  <div class="card-body">
+
+
+<div class="invoice-container" *ngIf="factureclient">
+  <div class="invoice-header">
+    <div class="company-info">
+
+      <h2>Waycon</h2>
+      <p>Avenue Yasser Arafet Imm. Narjess App. 4D Sahloul I - 4054 Sousse</p>
+      <p>Téléphone : 73 82 07 47 | Télécopie : 73 82 21 75</p>
+      <p>Email : contact@waycon.com | Site web : www.waycon.com</p>
+      <p>RC N° : B0912502007 | MF N° : 992474 /ZAM 000</p>
+    </div>
+    <div class="invoice-info">
+      <h2>Facture</h2>
+      <p>Reference :  {{factureclient?.id}}</p>
+      <p>Date : {{ factureclient.datefacture | date:'dd MMMM yyyy' }}</p>
+      <!-- <p>Nombre de pages : 1/2</p> -->
+      <p>Votre Contact : {{username}}</p>
+    </div>
+  </div>
+
+  <div class="client-info">
+    <p><strong>À l'attention de :</strong> {{ clientName || 'Monsieur' }}</p>
+    <p>Nous avons l'honneur de vous communiquer ci-dessous notre meilleure Offre de Prix.</p>
+  </div>
+
+  <table class="products-table">
+    <thead>
+      <tr>
+        <th>Désignation</th>
+        <th>Réf.</th>
+        <th>Qté</th>
+        <th>TVA</th>
+        <th>PU. HT</th>
+        <th>PT. HT</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let ligne of factureclient.factureligneProduits; let i = index">
+        <td>{{ ligne.produit?.nom || 'Produit ' + (i+1) }}</td>
+        <td>{{factureclient.description}}</td>
+        <td>{{ ligne.quantite }}</td>
+        <td>{{ ligne.produit.taxe}}%</td>
+        <td>{{ ligne.prix.toFixed(3) }}</td>
+        <td>{{ (ligne.quantite * ligne.prix).toFixed(3) }}</td>
+      </tr>
+    </tbody>
+  </table>
+
+
+
+
+
+
+<table class="totals-table">
+<tr>
+<td><strong>Montant HT :</strong></td>
+<td>{{ calculateTotalHT().toFixed(3) }}</td>
+</tr>
+<tr>
+<td><strong>TVA Totale :</strong></td>
+<td>{{ calculateTVA().toFixed(3) }}</td>
+</tr>
+<tr>
+<td><strong>Montant TTC :</strong></td>
+<td><strong>{{ calculateTotalTTC().toFixed(3) }}</strong></td>
+</tr>
+
+  </table>
+
+  <!-- <div class="payment-terms">
+    <p><strong>Arrêté le présent Devis à la somme de :</strong> {{ amountInWords() }}</p>
+    <p><strong>Validité de l'offre :</strong> 15 Jours</p>
+    <p><strong>Délai de Livraison :</strong> 60 jours à partir date Bon de commande</p>
+    <p><strong>Paiement :</strong> 50% à la commande, 30% à la livraison et 20% à la réception des travaux</p>
+    <p>Ce devis est établit avec le taux de change de sa date</p>
+  </div> -->
+
+  <div class="signature">
+    <p>Cachet et Signature</p>
+    <p>{{username}}</p>
+  </div>
+
+  <div class="invoice-actions">
+    <button (click)="printFacture()" class="btn btn-primary">Imprimer la Facture</button>
+  </div>
+</div>
+
+<div *ngIf="!factureclient" class="loading">
+  Chargement de la facture...
+</div>
+
+
+
+</div>
+</div>

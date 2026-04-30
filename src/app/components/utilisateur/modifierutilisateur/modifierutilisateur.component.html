@@ -1,0 +1,104 @@
+<div class="container-fluid"> 
+  <div class="row justify-content-center mt-4">
+    <div class="col-12 col-md-10 col-lg-8">
+      <form (ngSubmit)="onSubmit()" #editForm="ngForm" novalidate>
+
+        <!-- Nom & Prénom -->
+        <div class="form-row">
+          <div class="form-group col-md-6">
+            <label for="name">Prénom <span style="color: red;">*</span></label>
+            <input type="text" id="name" name="name" class="form-control"
+                   [(ngModel)]="user.name" required autocomplete="given-name">
+          </div>
+          <div class="form-group col-md-6">
+            <label for="lastName">Nom <span style="color: red;">*</span></label>
+            <input type="text" id="lastName" name="lastName" class="form-control"
+                   [(ngModel)]="user.lastName" required autocomplete="family-name">
+          </div>
+        </div>
+
+        <!-- Email -->
+        <div class="form-group">
+          <label for="email">Email <span style="color: red;">*</span></label>
+          <input type="email" id="email" name="email" class="form-control"
+                 [(ngModel)]="user.email" required autocomplete="email">
+        </div>
+
+        <!-- Téléphone -->
+        <div class="form-group">
+          <label for="phone">Téléphone</label>
+          <input type="tel" id="phone" name="phone" class="form-control"
+                 [(ngModel)]="user.phone" autocomplete="tel">
+        </div>
+
+        <!-- Rôle -->
+        <!-- <div class="form-group">
+          <label for="role">Rôle</label>
+          <select id="role" name="role" class="form-control"
+                  [(ngModel)]="user.role" required autocomplete="off">
+            <option value="Admin">Administrateur</option>
+            <option value="Employee">Employé</option>
+          </select>
+        </div> -->
+
+        <!-- Infos Employé -->
+        <div *ngIf="user.role === 'Employee'">
+          <div class="form-group">
+            <label for="cin">CIN</label>
+            <input type="number" id="cin" name="cin" class="form-control"
+                   [(ngModel)]="user.cin" autocomplete="off">
+          </div>
+
+          <div class="form-group">
+            <label for="typecontrat">Type de contrat <span style="color: red;">*</span></label>
+            <select id="typecontrat" name="typecontrat" class="form-control"
+                    [(ngModel)]="user.typecontrat" autocomplete="off" required>
+              <option value="" disabled>Choisissez un type de contrat</option>
+              <option *ngFor="let contrat of contrats" [value]="contrat">{{ contrat }}</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="salaire">Salaire net</label>
+            <input type="number" id="salaire" name="salaire" class="form-control"
+                   [(ngModel)]="user.salaire" (ngModelChange)="onSalaireChange()" autocomplete="off">
+          </div>
+
+          <div class="form-group">
+            <label for="salairebrut">Salaire brut</label>
+            <input type="number" id="salairebrut" name="salairebrut" class="form-control"
+                   [value]="user.salairebrut" readonly autocomplete="off">
+          </div>
+
+          <!-- Permissions -->
+          <div class="form-group">
+            <label>Permissions <span style="color: red;">*</span></label>
+            <div class="row">
+              <div class="col-md-4">
+                <div class="form-check">
+                  <input type="checkbox" id="permSale" name="permSale" [(ngModel)]="salePermission" class="form-check-input">
+                  <label for="permSale" class="form-check-label">Caissier</label>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="form-check">
+                  <input type="checkbox" id="permStock" name="permStock" [(ngModel)]="depositPermission" class="form-check-input">
+                  <label for="permStock" class="form-check-label">Gestionnaire de stock</label>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="form-check">
+                  <input type="checkbox" id="permProvider" name="permProvider" [(ngModel)]="providerPermission" class="form-check-input">
+                  <label for="permProvider" class="form-check-label">Commercial</label>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bouton -->
+        <button type="submit" class="btn btn-success" [disabled]="editForm.invalid">Modifier</button>
+      </form>
+    </div>
+  </div>
+</div>

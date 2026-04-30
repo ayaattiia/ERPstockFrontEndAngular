@@ -1,0 +1,46 @@
+<div class="card user-card mt-4">
+  <div class="card-body">
+    <div class="row">
+      <!-- Infos utilisateur -->
+      <div class="col-md-6 user-info">
+        <h2>{{ user?.name }} {{ user?.lastName }}</h2>
+        <p><strong>{{ 'email' | translate }}:</strong> {{ user?.email }}</p>
+        <!--p><strong>{{ 'phone' | translate }}:</strong> {{ user?.phone }}</p-->
+        <p><strong>{{ 'role' | translate }}:</strong> {{ user?.role }}</p>
+
+        <ng-container *ngIf="user?.role === 'Employee'">
+          <p><strong>{{ 'cin' | translate }}:</strong> {{ user?.cin }}</p>
+          <p><strong>{{ 'typecontrat' | translate }}:</strong> {{ user?.typecontrat }}</p>
+          <p><strong>{{ 'salaire' | translate }}:</strong> {{ user?.salaire }}</p>
+          <p><strong>{{ 'salairebrut' | translate }}:</strong> {{ user?.salairebrut }}</p>
+          <p><strong>{{ 'permission' | translate }}:</strong>
+            {{ salePermission ? 'Caissier, ' : '' }}
+            {{ depositPermission ? 'Gestionnaire de stock, ' : '' }}
+            {{ providerPermission ? 'Commercial' : '' }}
+          </p>
+        </ng-container>
+
+        <!-- Boutons -->
+        <div class="mt-3">
+          <button class="btn btn-primary mr-2" (click)="onModify()">
+            {{ 'Modify' | translate }}
+          </button>
+          <ng-container *ngIf="user?.role === 'Employee'">
+          <button class="btn btn-danger" (click)="onDelete()">
+
+            {{ 'Delete' | translate }}
+            
+          </button>
+        </ng-container>
+        </div>
+      </div>
+
+      <!-- Photo utilisateur -->
+      <!--div class="col-md-6 text-center user-photo">
+        <img class="img-thumbnail" 
+             [src]="user?.photo || defaultPhoto" 
+             alt="{{ user?.name }} {{ user?.lastName }}">
+      </div-->
+    </div>
+  </div>
+</div>

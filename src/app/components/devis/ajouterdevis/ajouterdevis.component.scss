@@ -1,0 +1,38 @@
+/* Styles globaux du formulaire */
+.form-row {
+  margin-bottom: 1rem;
+}
+
+.suggestion-list {
+  background: #fff;
+  border: 1px solid #ccc;
+  max-height: 150px;
+  overflow-y: auto;
+  padding-left: 0;
+  margin-top: 0.2rem;
+  list-style: none;
+  border-radius: 4px;
+  position: absolute;
+  z-index: 1000;
+  width: 100%;
+
+  li {
+    padding: 0.5rem;
+    cursor: pointer;
+
+    &:hover {
+      background-color: #007bff;
+      color: #fff;
+    }
+  }
+}
+
+.table {
+  th, td {
+    vertical-align: middle;
+  }
+}
+
+.text-right {
+  text-align: right;
+}
